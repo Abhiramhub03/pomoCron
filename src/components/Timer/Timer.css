@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+.tmr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #030b14;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Share Tech Mono', monospace;
+  padding: 2rem;
+}
+
+.tmr-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0, 245, 255, 0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0, 245, 255, 0.03) 40px);
+}
+
+@keyframes scan {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+.tmr-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.15), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+.tmr-card {
+  background: #071422;
+  border: 1px solid #0d2a40;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  z-index: 10;
+  width: 100%;
+  max-width: 400px;
+}
+
+.tmr-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #00a8b5;
+  border-style: solid;
+  opacity: 0.4;
+}
+
+.tmr-bracket.top-left { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+.tmr-bracket.top-right { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+.tmr-bracket.bottom-left { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+.tmr-bracket.bottom-right { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+.tmr-hud-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #00a8b5;
+  margin: 0 0 2rem 0;
+  text-transform: uppercase;
+}
+
+.tmr-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.tmr-inputs input {
+  background: #071422;
+  border: 1px solid #0d2a40;
+  color: #00f5ff;
+  font-family: 'Orbitron', monospace;
+  font-size: 28px;
+  width: 80px;
+  text-align: center;
+  border-radius: 2px;
+  outline: none;
+  padding: 8px 0;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.tmr-inputs input:focus {
+  border-color: #00f5ff;
+}
+
+.tmr-inputs input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tmr-colon {
+  color: #00a8b5;
+  font-size: 28px;
+  font-family: 'Orbitron', monospace;
+}
+
+.tmr-ring-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin-bottom: 1.5rem;
+}
+
+.tmr-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.tmr-ring-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tmr-ring-time {
+  font-family: 'Orbitron', monospace;
+  font-size: 36px;
+  font-weight: 900;
+  color: #00f5ff;
+  text-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.flash {
+  animation: flash 0.3s ease 3;
+}
+
+.tmr-status {
+  color: #00a8b5;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 2rem 0;
+  transition: color 0.3s ease;
+}
+
+.tmr-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.tmr-btn {
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 2px;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.tmr-btn:hover:not(:disabled) {
+  background: rgba(0, 245, 255, 0.12);
+}
+
+.tmr-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.tmr-btn-primary {
+  font-size: 12px;
+  padding: 14px 40px;
+  border: 1px solid #00f5ff;
+  color: #00f5ff;
+  background: rgba(0, 245, 255, 0.1);
+}
+
+.tmr-btn-ghost {
+  font-size: 9px;
+  padding: 12px 24px;
+  border: 1px solid #0d2a40;
+  color: #00a8b5;
+}
+
+.tmr-btn-ghost:hover:not(:disabled) {
+  border-color: #00a8b5;
+}

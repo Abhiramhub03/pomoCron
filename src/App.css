@@ -1,0 +1,19 @@
+/* App-specific styles */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #030b14;
+}
+
+.main-content {
+  flex-grow: 1;
+  margin-left: 220px;
+  position: relative;
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 60px;
+  }
+}
